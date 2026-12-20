@@ -31,3 +31,13 @@ func change_scene(target_scene_path: String, delay: float = 0.2, fade_duration: 
 
 	color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	is_transitioning = false
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if is_transitioning:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if Input.is_action_just_pressed("restart"):
+			var current_path = get_tree().current_scene.scene_file_path
+			if current_path != "":
+				change_scene(current_path)

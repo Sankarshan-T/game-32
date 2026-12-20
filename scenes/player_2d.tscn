@@ -1,24 +1,71 @@
 [gd_scene format=3 uid="uid://bi8168bvn18g1"]
 
-[ext_resource type="Texture2D" uid="uid://e77jt74me6od" path="res://assets/Player2d.png" id="1_byvnx"]
 [ext_resource type="Script" uid="uid://dtta5m2lreur" path="res://scripts/player_2d.gd" id="1_kjwfp"]
+[ext_resource type="Texture2D" uid="uid://bbg8qa1g6hfuv" path="res://assets/alienGreen.png" id="2_kjwfp"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kjwfp"]
-radius = 80.024994
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sxvnq"]
+radius = 40.0
+height = 148.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd0ad"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(0, 96, 68, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0eb65"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(0, 192, 68, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjwfp"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(0, 192, 68, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxvnq"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(68, 192, 68, 95)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jtn56"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd0ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0eb65")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjwfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxvnq")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
 
 [node name="Player2d" type="CharacterBody2D" unique_id=1158090571]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_kjwfp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2112593326]
-texture = ExtResource("1_byvnx")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501049535]
-shape = SubResource("CircleShape2D_kjwfp")
+shape = SubResource("CapsuleShape2D_sxvnq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1223204781]
 zoom = Vector2(0.6, 0.6)
 limit_left = -100
 limit_top = -10000
-limit_bottom = 900
+limit_bottom = 1500
 position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2056751306]
+scale = Vector2(1.5588236, 1.5588236)
+sprite_frames = SubResource("SpriteFrames_jtn56")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.005575515
