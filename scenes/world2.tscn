@@ -51,21 +51,22 @@ environment = SubResource("Environment_k0juu")
 
 [node name="Door1" parent="." unique_id=604576818 instance=ExtResource("4_1te1p")]
 transform = Transform3D(0.8914896, 0, 1.0794657, 0, 1.4, 0, -1.0794657, 0, 0.8914896, -68.504395, 11.817935, -66.405464)
-target_scene = "uid://22s77aspbut7"
+target_scene = "uid://diolnhop1tijn"
+required_flag = "level-5-done"
 
 [node name="Door2" parent="." unique_id=554501646 instance=ExtResource("4_1te1p")]
-transform = Transform3D(-0.93511117, 0, -1.0419059, 0, 1.4, 0, 1.0419059, 0, -0.93511117, -65.89401, 11.94546, 47.489437)
+transform = Transform3D(-0.93511117, 0, -1.0419059, 0, 1.4, 0, 1.0419059, 0, -0.93511117, -65.45061, 11.94546, 48.222645)
 target_scene = "uid://bo52s8g8k55pn"
 required_flag = "level-3-done"
 
 [node name="Door3" parent="." unique_id=1292688484 instance=ExtResource("4_1te1p")]
 transform = Transform3D(-1.2774687, 0, 0.57277775, 0, 1.4, 0, -0.57277775, 0, -1.2774687, 13.881989, 7.9140196, -9.042578)
-target_scene = "uid://bpr8x7e6llebl"
-required_flag = "level-2-done"
+target_scene = "uid://qvmjfrgca43n"
+required_flag = "level-4-done"
 open_angle = 45.0
 
 [node name="Door4" parent="." unique_id=869179548 instance=ExtResource("4_1te1p")]
 transform = Transform3D(-9.999569, 0, -0.09284991, 0, 10, 0, 0.09284991, 0, -9.999569, -15.967542, 7.9254475, 79.92795)
 target_scene = "uid://bpr8x7e6llebl"
-required_flag = "level-3-done"
+required_flag = "level-6-done"
 open_angle = 45.0

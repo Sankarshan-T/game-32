@@ -212,8 +212,8 @@ sources/0 = SubResource("TileSetAtlasSource_nsrm0")
 [node name="Level5" type="Node2D" unique_id=1161322936]
 
 [node name="SkyboxSpace" type="Sprite2D" parent="." unique_id=406165176]
-position = Vector2(1748.0002, 52)
-scale = Vector2(1.435791, 1.435791)
+position = Vector2(1505.2499, 173.37517)
+scale = Vector2(1.5543214, 1.5543214)
 texture = ExtResource("1_fi56y")
 
 [node name="Player2d" parent="." unique_id=1158090571 instance=ExtResource("2_hldbq")]
@@ -228,7 +228,7 @@ position = Vector2(3573, 373)
 scale = Vector2(0.2, 0.2)
 target_scene = "uid://bnlhtargopjvp"
 required_collectibles = 27
-completion_flag = "level-4-done"
+completion_flag = "level-5-done"
 
 [node name="Coins" type="Node" parent="." unique_id=822824970]
 

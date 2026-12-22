@@ -9,6 +9,17 @@
 [ext_resource type="Texture2D" uid="uid://qlra531fc5nr" path="res://assets/GameUi/Buttons/Text/Cartoon RPG UI_Button Text - Green - Hover.png" id="5_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://r6fmn4y5nox5" path="res://assets/GameUi/Buttons/Normal/Buttons_Button Normal - Settings - Hover.png" id="7_oa1go"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbmy8"]
+bg_color = Color(0.25882354, 0.7019608, 0.28627452, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
+shadow_color = Color(0, 0, 0, 0.3137255)
+shadow_size = 15
+shadow_offset = Vector2(0, 5)
+
 [node name="Main Menu" type="Control" unique_id=95806477]
 layout_mode = 3
 anchors_preset = 15
@@ -34,10 +45,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -443.5
-offset_top = 66.0
-offset_right = 443.5
-offset_bottom = 304.0
+offset_left = -466.5
+offset_top = 118.0
+offset_right = 466.5
+offset_bottom = 356.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.83000004, 0.14999998, 1)
 theme_override_colors/font_outline_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
@@ -49,18 +60,29 @@ text = "CROSS-PLANE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play" type="TextureButton" parent="." unique_id=281239132]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 312.0
-offset_right = 512.0
-offset_bottom = 472.0
-scale = Vector2(0.75, 0.75)
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=70117069]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = 28.0
+offset_right = 404.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Play" type="TextureButton" parent="HBoxContainer" unique_id=281239132]
+layout_mode = 2
 tooltip_text = "Play"
 texture_normal = ExtResource("4_8ln24")
 texture_hover = ExtResource("5_rtw2f")
+metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="Play" unique_id=1619544801]
+[node name="Label" type="Label" parent="HBoxContainer/Play" unique_id=1619544801]
 layout_mode = 1
 offset_right = 320.0
 offset_bottom = 160.0
@@ -76,18 +98,14 @@ text = "PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Controls" type="TextureButton" parent="." unique_id=1716135275]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 422.0
-offset_right = 512.0
-offset_bottom = 582.0
-scale = Vector2(0.75, 0.75)
+[node name="Controls" type="TextureButton" parent="HBoxContainer" unique_id=1716135275]
+layout_mode = 2
 tooltip_text = "Controls"
 texture_normal = ExtResource("4_8ln24")
 texture_hover = ExtResource("5_rtw2f")
+metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="Controls" unique_id=160127202]
+[node name="Label" type="Label" parent="HBoxContainer/Controls" unique_id=160127202]
 layout_mode = 1
 offset_right = 320.0
 offset_bottom = 160.0
@@ -105,12 +123,62 @@ vertical_alignment = 1
 
 [node name="Settings" type="TextureButton" parent="." unique_id=1057480816]
 layout_mode = 0
-offset_left = 963.0
-offset_top = 465.0
-offset_right = 1123.0
-offset_bottom = 625.0
+offset_left = 982.0
+offset_top = 486.0
+offset_right = 1142.0
+offset_bottom = 646.0
 scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("5_8ln24")
 texture_hover = ExtResource("7_oa1go")
 
-[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[node name="ConstrolsPanel" type="PopupPanel" parent="." unique_id=603987567]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(470, 290)
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbmy8")
+
+[node name="Label" type="Label" parent="ConstrolsPanel" unique_id=1883962144]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.0
+offset_top = 5.0
+offset_right = 230.0
+offset_bottom = 285.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.83137256, 0.14901961, 1)
+theme_override_colors/font_outline_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_oa1go")
+theme_override_font_sizes/font_size = 49
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="ConstrolsPanel" unique_id=1254968429]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -140.0
+offset_right = 230.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.83137256, 0.14901961, 1)
+theme_override_colors/font_outline_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_oa1go")
+theme_override_font_sizes/font_size = 27
+text = "WASD Keys - Movement
+Mouse - Direction
+Shift - Dash
+Space - Jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="HBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="HBoxContainer/Controls" to="." method="_on_controls_pressed"]
