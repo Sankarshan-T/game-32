@@ -60,7 +60,7 @@ required_flag = "level-1-done"
 
 [node name="Door3" parent="." unique_id=1292688484 instance=ExtResource("4_k0juu")]
 transform = Transform3D(-1.2774687, 0, 0.57277775, 0, 1.4, 0, -0.57277775, 0, -1.2774687, 21.922972, 11.94836, -1.9015491)
-target_scene = "uid://bpr8x7e6llebl"
+target_scene = "uid://bmsnjlkf53qt4"
 required_flag = "level-2-done"
 open_angle = 45.0
 

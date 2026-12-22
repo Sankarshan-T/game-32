@@ -55,8 +55,8 @@ target_scene = "uid://22s77aspbut7"
 
 [node name="Door2" parent="." unique_id=554501646 instance=ExtResource("4_1te1p")]
 transform = Transform3D(-0.93511117, 0, -1.0419059, 0, 1.4, 0, 1.0419059, 0, -0.93511117, -65.89401, 11.94546, 47.489437)
-target_scene = "uid://bpr8x7e6llebl"
-required_flag = "level-1-done"
+target_scene = "uid://bo52s8g8k55pn"
+required_flag = "level-3-done"
 
 [node name="Door3" parent="." unique_id=1292688484 instance=ExtResource("4_1te1p")]
 transform = Transform3D(-1.2774687, 0, 0.57277775, 0, 1.4, 0, -0.57277775, 0, -1.2774687, 13.881989, 7.9140196, -9.042578)
