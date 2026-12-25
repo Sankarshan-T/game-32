@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://ctvjs0wuq0lr5"]
+
+[ext_resource type="Script" uid="uid://og0we3bduhpr" path="res://scripts/game_over.gd" id="1_racf3"]
+[ext_resource type="FontFile" uid="uid://b51eh3hb75gqv" path="res://assets/Dimbo Regular.ttf" id="1_xeevv"]
+[ext_resource type="Texture2D" uid="uid://cac34blhv2rex" path="res://assets/GameUi/Buttons/Text/Cartoon RPG UI_Button Text - Green.png" id="2_tbwuq"]
+[ext_resource type="Texture2D" uid="uid://qlra531fc5nr" path="res://assets/GameUi/Buttons/Text/Cartoon RPG UI_Button Text - Green - Hover.png" id="3_racf3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0nqlu"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_color = Color(0.2, 0.25490198, 0.33333334, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="GameOver" type="CanvasLayer" unique_id=1317241921]
+script = ExtResource("1_racf3")
+start_scene = "uid://cwaihc3sfavwk"
+main_scene = "uid://brymt6ha74p6r"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1640780353]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=290676285]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0nqlu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1258257492]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=842921192]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 78
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=714009652]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1516887410]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=587230655]
+layout_mode = 2
+
+[node name="Restart" type="TextureButton" parent="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer" unique_id=1816019601]
+layout_mode = 2
+tooltip_text = "Restart"
+texture_normal = ExtResource("2_tbwuq")
+texture_hover = ExtResource("3_racf3")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer/Restart" unique_id=1456885955]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 160.0
+theme_override_colors/font_shadow_color = Color(0.22, 0.17794333, 0.13859999, 0.5294118)
+theme_override_colors/font_outline_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 23
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 72
+text = "RESTART"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer" unique_id=1721031764]
+layout_mode = 2
+tooltip_text = "Quit"
+texture_normal = ExtResource("2_tbwuq")
+texture_hover = ExtResource("3_racf3")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer/Quit" unique_id=921785290]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 160.0
+theme_override_colors/font_shadow_color = Color(0.21960784, 0.1764706, 0.13725491, 0.5294118)
+theme_override_colors/font_outline_color = Color(0.21960784, 0.1764706, 0.13725491, 1)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 23
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/ButtonContainer/Quit" to="." method="_on_quit_pressed"]

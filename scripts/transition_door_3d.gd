@@ -46,7 +46,8 @@ func _on_body_entered(body: Node3D) -> void:
 	_update_lock_status()
 
 	if not is_unlocked:
-		print("This door is locked!")
+		if required_flag != "" and not GameState.has_flag(required_flag):
+			AlertPopup.show_alert("This door is locked...", 1.2)
 		return
 
 	if body is CharacterBody3D:

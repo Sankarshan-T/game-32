@@ -41,20 +41,26 @@ func _update_lock_status() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if not (body is CharacterBody2D):
+		return
+
 	if triggered or target_scene == "":
 		return
 
 	_update_lock_status()
 
 	if not is_unlocked:
-		print("Door locked!")
+		if required_flag != "" and not GameState.has_flag(required_flag):
+			AlertPopup.show_alert("This door is currently locked, make sure to finish previous levels")
+		elif required_collectibles > 0 and GameState.collectibles < required_collectibles:
+			var needed = required_collectibles - GameState.collectibles
+			AlertPopup.show_alert("Need %d more coins to open" % needed)
 		return
 
-	if body is CharacterBody2D:
-		triggered = true
-		body.set_physics_process(false)
+	triggered = true
+	body.set_physics_process(false)
 
-		if completion_flag != "":
-			GameState.set_flag(completion_flag, true)
+	if completion_flag != "":
+		GameState.set_flag(completion_flag, true)
 
-		SceneManager.change_scene(target_scene)
+	SceneManager.change_scene(target_scene)

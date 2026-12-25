@@ -4,6 +4,9 @@ signal health_changed(new_health: int, max_health: int)
 signal collectible_count_changed(new_count: int)
 signal player_died
 
+var game_won: bool = false
+var end_message: String = ""
+
 @export var max_health: int = 100
 var current_health: int = 100
 var collectibles: int = 0
@@ -40,6 +43,19 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 func has_flag(flag_name: String) -> bool:
 	return flags.get(flag_name, false)
 
+const GAME_OVER_SCENE = preload("res://scenes/game_over.tscn")
+var active_game_over: Node = null
+
+func trigger_game_over(did_win: bool, subtitle: String = "") -> void:
+	if active_game_over != null:
+		return
+
+	game_won = did_win
+	end_message = subtitle
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	active_game_over = GAME_OVER_SCENE.instantiate()
+	get_tree().root.add_child(active_game_over)
 
 func reset_state() -> void:
 	current_health = max_health

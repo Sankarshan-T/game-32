@@ -21,7 +21,7 @@ region = Rect2(0, 192, 68, 95)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxvnq"]
 atlas = ExtResource("2_kjwfp")
-region = Rect2(68, 192, 68, 95)
+region = Rect2(68, 190, 68, 95)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jtn56"]
 animations = [{
@@ -66,6 +66,5 @@ position_smoothing_speed = 3.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2056751306]
 scale = Vector2(1.5588236, 1.5588236)
 sprite_frames = SubResource("SpriteFrames_jtn56")
-animation = &"idle"
+animation = &"run"
 autoplay = "idle"
-frame_progress = 0.005575515

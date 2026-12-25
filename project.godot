@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 SceneManager="*uid://dctax61uwbroq"
 GameState="*uid://bqfuftilthars"
 CollectibleHud="*uid://dqjn1knb5fd6o"
+AlertPopup="*uid://xsd52s2uyoqc"
 
 [display]
 
