@@ -15,8 +15,10 @@ sky_material = SubResource("PanoramaSkyMaterial_71j4m")
 background_mode = 2
 sky = SubResource("Sky_4wyf3")
 ambient_light_source = 2
-ambient_light_color = Color(0.57700837, 0.5770084, 0.57700837, 1)
-ambient_light_energy = 1.5
+ambient_light_color = Color(0.28778407, 0.28778407, 0.28778407, 1)
+ambient_light_sky_contribution = 0.25
+ambient_light_energy = 1.86
+reflected_light_source = 1
 ssr_enabled = true
 ssao_enabled = true
 ssil_enabled = true
@@ -43,7 +45,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.772266, 11.446943, -22.35
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1414655524]
 transform = Transform3D(1, 0, 0, 0, 0.0897114, 0.9959678, 0, -0.9959678, 0.0897114, 0, 46.459435, 3.6131172)
-light_volumetric_fog_energy = 2.0
+light_color = Color(0.6125778, 0.61257786, 0.6125778, 1)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=866529162]
