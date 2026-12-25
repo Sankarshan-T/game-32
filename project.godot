@@ -20,6 +20,7 @@ SceneManager="*uid://dctax61uwbroq"
 GameState="*uid://bqfuftilthars"
 CollectibleHud="*uid://dqjn1knb5fd6o"
 AlertPopup="*uid://xsd52s2uyoqc"
+BgMusic="*uid://c461vhmkboppb"
 
 [display]
 

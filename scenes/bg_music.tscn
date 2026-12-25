@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c461vhmkboppb"]
+
+[ext_resource type="AudioStream" uid="uid://cp4pwa4xxipf0" path="res://assets/bg music.mp3" id="1_f6gl3"]
+
+[node name="BgMusic" type="Node" unique_id=1849260953]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2022961866]
+stream = ExtResource("1_f6gl3")
+volume_db = -23.0
+autoplay = true
