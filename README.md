@@ -15,3 +15,5 @@ Collecting coins unlocks doors to further levels. All the best
 1. Clone this repository
 2. Open the godot editor
 3. Import the project.godot file in it.
+
+<img width="1896" height="1013" alt="image" src="https://github.com/user-attachments/assets/5762ebb7-d198-4dff-9826-cda8b40094e6" />
